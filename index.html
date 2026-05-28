@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Modulo Objetivos claves para concretar las metas</header>
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Diferencia entre anhelo, deseo y objetivo; criterios de formulación; POPPERT; visualización; tipos de objetivos</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc"> Insuficiencia del deseo, trampas del lenguaje negativo, fallas en la autoayuda, riesgos de la mente literal, límites del control, ética de la visualización, impacto del estrés subjetivo, anclajes limitantes, dilemas del tamaño de metas y mecanismos de resolución neurológica</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Formulación práctica de objetivos, visualización aplicada, diálogo interno, anclaje y procesos mentales.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Formulación operativa de objetivos, aplicación de POPPERT, visualización dirigida, anclaje y transformación de estados.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+const modules = {
+
+    // ===================== SÍNTESIS =====================
+    sintesis: [
+        {
+            type: 'text',
+            badge: 'Claridad conceptual',
+            title: 'Anhelo, deseo y objetivo',
+            instruction: 'Explica la diferencia entre anhelo, deseo y objetivo en relación con la concreción de metas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('anhelo') || v.includes('deseo')) c++;
+                if (v.includes('expresan') || v.includes('general') || v.includes('concreta')) c++;
+                return c >= 2;
+            },
+            tutor: 'Uno es difuso, otro es intención y el último implica precisión.',
+            explanation: 'El anhelo y el deseo expresan intención general, mientras el objetivo requiere definición clara y planificación concreta.'
+        },
+        {
+            type: 'text',
+            badge: 'Formulación positiva',
+            title: 'Expresión afirmativa',
+            instruction: 'Explica por qué un objetivo debe formularse en términos positivos y no negativos',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('mente')) c++;
+                if (v.includes('genera') || v.includes('representaci')) c++;
+                if (v.includes('interna') || v.includes('positivo') || v.includes('resultado')) c++;
+                return c >= 2;
+            },
+            tutor: 'La mente crea imágenes de lo que se le indica.',
+            explanation: 'La mente genera representación interna en positivo, por eso la formulación afirmativa dirige enfoque y resultado.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Parte propia',
+            title: 'Control personal',
+            instruction: 'Selecciona afirmaciones coherentes con la responsabilidad personal en un objetivo.',
+            items: [
+                { text: 'Depende de mis acciones', correct: true },
+                { text: 'Está bajo mi control', correct: true },
+                { text: 'Puedo iniciar el proceso', correct: true },
+                { text: 'Se basa en expectativas externas', correct: false }
+            ],
+            tutor: 'El objetivo debe depender de uno mismo.',
+            explanation: 'Un objetivo efectivo depende de acciones propias y control personal para lograr resultados.'
+        },
+        {
+            type: 'text',
+            badge: 'Especificidad',
+            title: 'Precisión en metas',
+            instruction: 'Describe por qué la especificidad facilita el logro de un objetivo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('especificidad') || v.includes('aporta')) c++;
+                if (v.includes('claridad') || v.includes('detalle') || v.includes('facilitando') || v.includes('avanzar')) c++;
+                return c >= 2;
+            },
+            tutor: 'Cuanto más detallado, más visible se vuelve.',
+            explanation: 'La especificidad aporta claridad y detalle, facilitando reconocer oportunidad y avanzar hacia la meta.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Evidencia sensorial',
+    title: 'Verificación del logro',
+    instruction: 
+        'Completá las frases.<br><br>' +
+        '1. Las evidencias permiten saber que el objetivo fue alcanzado a través de lo que ______, ______ y ______.<br>',
+    blanks: ['veo', 'escucho', 'siento'],
+    tutor: 'Involucra los sentidos.',
+    explanation: 'La evidencia sensorial se basa en lo que veo, escucho y siento al alcanzar el objetivo.'
+},
+        {
+            type: 'text',
+            badge: 'Regulación emocional',
+            title: 'Manejo consciente.',
+            instruction: 'Explica por qué regular una emoción no significa reprimirla',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Regular') || v.includes('implica')) &&
+                    (v.includes('control') || v.includes('consciente') || v.includes('adecuada') || v.includes('reprimir'))
+                );
+            },
+            tutor: 'Regular es gestionar, no negar.',
+            explanation: 'Regular implica control consciente y expresión adecuada, buscando equilibrio sin reprimir la emoción.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Habilidades emocionales',
+            title: 'Competencias principales',
+            instruction: 'Selecciona competencias propias de la inteligencia emocional.',
+            items: [
+                { text: 'Empatía', correct: true },
+                { text: 'Negación emocional', correct: false },
+                { text: 'Autocontrol', correct: true },
+                { text: 'Escucha activa', correct: true }
+            ],
+            tutor: 'Piensa en habilidades que favorecen relaciones saludablesl',
+            explanation: 'La inteligencia emocional incluye empatía, autocontrol y escucha activa como competencias relacionales.'
+        },
+        {
+            type: 'text',
+            badge: 'Función adaptativa',
+            title: 'Utilidad de las emociones',
+            instruction: 'Explica por qué las emociones cumplen una función adaptativa en la vida cotidiana',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                let c = 0;
+                if (v.includes('emociones') || v.includes('adaptativa') || v.includes('orienta')) c++;
+                if (v.includes('respuesta') || v.includes('favorece') || v.includes('organizar') || v.includes('supervivencia')) c++;
+                return c >= 2;
+            },
+            tutor: 'Funcionan como alertas internas.',
+            explanation: 'Las emociones actúan como señal adaptativa que orienta respuesta y favorece la supervivencia.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Comprensión emocional',
+            title: 'Identificación conceptual',
+            instruction: 'Marca afirmaciones correctas sobre emociones',
+            items: [
+                { text: 'Las emociones no influyen en la conducta.', color: 'red' },
+                { text: 'Las emociones surgen antes de la reflexión consciente.', color: 'green' },
+                { text: 'Regular emociones implica ignorarlas.', color: 'red' },
+                { text: 'La inteligencia emocional mejora las relaciones interpersonales.', color: 'green' }
+            ],
+            tutor: 'Recuerda que emoción y conducta están conectadas.',
+            explanation: 'Las emociones influyen en conducta y relaciones, y pueden gestionarse mediante inteligencia emocional.'
+        },
+        {
+            type: 'text',
+            badge: 'Integración emocional',
+            title: 'Impacto en la toma de decisiones',
+            instruction: 'Explica cómo la gestión emocional influye en la calidad de las decisiones personales',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('gesti') || v.includes('emocional')) &&
+                    (v.includes('aporta') || v.includes('equilibrio') || v.includes('decisi'))
+                );
+            },
+            tutor: 'Las decisiones no son sólo racionales.',
+            explanation: 'El La gestión emocional aporta equilibrio entre emociones y razón, mejorando la calidad de decisión.'
+        }
+    ],
+
+    // ===================== ANÁLISIS =====================
+    analisis: [
+        {
+            type: 'text',
+            badge: 'Conceptos de éxito',
+            title: 'La insuficiencia del deseo',
+            instruction: 'Analiza por qué basar el progreso personal únicamente en anhelos o deseos es insuficiente según los principios de la PNL presentados.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('anhelos') || v.includes('solos')) &&
+                    (v.includes('garantizan') || v.includes('resultados') || v.includes('requiere') || v.includes('control') || v.includes('corriente'))
+                );
+            },
+            tutor: 'Considera qué le sucede a una persona cuando se deja llevar por las circunstancias sin definir un rumbo previo.',
+            explanation: 'Los anhelos por sí solos no garantizan resultados ya que se requiere tomar el control y formular objetivos claros para no ser arrastrado por la corriente de la vida.'
+        },
+        {
+            type: 'text',
+            badge: 'Mecánica del pensamiento',
+            title: 'La trampa del lenguaje negativo',
+            instruction: 'Crítica por qué la instrucción no piense en un elefante ilustra un error común en la comunicación con el cerebro y la definición de metas.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('cerebro') || v.includes('puede') || v.includes('crear')) &&
+                    v.includes('representaciones') &&
+                    (v.includes('internas') || v.includes('conceptos') || v.includes('resultado'))
+                );
+            },
+            tutor: 'Reflexiona sobre la incapacidad de la mente para procesar una negación sin antes visualizar el objeto negado.',
+            explanation: 'El cerebro no puede crear representaciones internas de conceptos negativos, por lo que al resistirse a una idea esta persiste y dirige la mente hacia el resultado no deseado.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Comunicación interna',
+            title: 'Fallas en las frases de autoayuda',
+            instruction: 'Identifica las razones por las cuales las frases positivas genéricas pueden resultar ineficaces o incluso negativas para algunas personas.',
+            items: [
+                { text: 'El tono auditivo es inadecuado', correct: true },
+                { text: 'El volumen es muy bajo', correct: true },
+                { text: 'Ignoran la estructura del pensamiento', correct: true },
+                { text: 'El cerebro no reconoce el lenguaje escrito', correct: false }
+            ],
+            tutor: 'Busca los factores que determinan la sensación interna más allá del significado literal de las palabras.',
+            explanation: 'La efectividad del diálogo interno no depende del contenido de las frases sino de la forma y las submodalidades auditivas con las que se estructura el pensamiento.'
+        },
+        {
+            type: 'text',
+            badge: 'Programación mental',
+            title: 'El riesgo de la mente literal',
+            instruction: 'Evalúa las consecuencias de utilizar ironías o autocríticas severas considerando que el inconsciente carece de sentido del humor.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('literal') || v.includes('carecer')) &&
+                    (v.includes('capacidad') || v.includes('humor')) &&
+                    (v.includes('inconsciente') || v.includes('negativos') || v.includes('serio'))
+                );
+            },
+            tutor: 'Piensa en cómo el ordenador central del cuerpo procesa la información que el individuo le proporciona constantemente a través del lenguaje.',
+            explanation: 'Al ser literal y carecer de capacidad de análisis o humor, el inconsciente registra los datos negativos de forma exacta y los toma siempre en serio.'
+        },
+        {
+    type: 'blanks',
+    badge: 'Autonomía y control',
+    title: 'El límite de la responsabilidad',
+    instruction: 
+        'Completar la frase.<br><br>' +
+        '1. un objetivo es ___ solo si está bajo nuestro ___ personal, pues plantear metas en función de ___ no tiene utilidad real.<br>',
+    blanks: ['alcanzable', 'control', 'otros'],
+    tutor: 'Reflexiona sobre la importancia de verificar si los recursos necesarios para el éxito dependen de la propia acción o de factores ajenos.',
+    explanation: 'La PNL establece que un objetivo solo vale la pena si el individuo es completamente responsable y tiene el control sobre su ejecución.'
+},
+        {
+            type: 'text',
+            badge: 'Fisiología del cambio',
+            title: 'Impacto del estrés subjetivo',
+            instruction: 'Explica por qué el cerebro genera respuestas físicas de estrés ante situaciones que solo existen en la imaginación del individuo.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('cerebro') || v.includes('distingue')) &&
+                    (v.includes('acontecimientos') || v.includes('reales') || v.includes('imaginados') || v.includes('reaccionar') || v.includes('mentales'))
+                );
+            },
+            tutor: 'Considera la función del cerebro como ordenador central que no diferencia entre un hecho objetivo y uno subjetivo.',
+            explanation: 'El cerebro no distingue entre acontecimientos reales e imaginados, enviando órdenes al cuerpo para reaccionar físicamente a estímulos puramente mentales.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Condicionamiento humano',
+            title: 'Formación de anclajes limitantes',
+            instruction: 'Selecciona los ejemplos de estímulos que según el texto pueden producir asociaciones negativas y estancamiento.',
+            items: [
+                { text: 'La palabra prueba para estudiantes', correct: true },
+                { text: 'Fotografías de seres queridos', correct: false },
+                { text: 'Lugares confinados en claustrofobia', correct: true },
+                { text: 'Miedos del pasado no evaluados', correct: true }
+            ],
+            tutor: 'Identifica aquellas señales externas que disparan sentimientos de pánico, ansiedad o inseguridad de forma automática.',
+            explanation: 'Ciertas situaciones y palabras actúan como anclas negativas que limitan el potencial humano si no se sustituyen por asociaciones útiles.'
+        },
+        {
+            type: 'text',
+            badge: 'Arquitectura de metas',
+            title: 'El dilema del tamaño del objetivo',
+            instruction: 'Explica cómo se debe gestionar el tamaño de una meta para asegurar la motivación y la posibilidad de éxito según los criterios del manual.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('meta') || v.includes('pequeña') || v.includes('aumentarse')) &&
+                    (v.includes('generar') || v.includes('motivaci') || v.includes('obligatorio') || v.includes('cumplimiento'))
+                );
+            },
+            tutor: 'Analiza cómo el nivel de desafío influye en la capacidad de mantener el rumbo sin perderse o desanimarse.',
+            explanation: 'Si la meta es muy pequeña debe aumentarse para generar motivación, mientras que si es demasiado grande es obligatorio fragmentar el proceso en pasos sencillos para asegurar el cumplimiento.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Ética de la técnica',
+            title: 'Límites de la visualización creativa',
+            instruction: 'Marca afirmaciones correctas sobre el uso responsable de la imaginación aplicada según el manual.',
+            items: [
+                { text: 'Permite derribar barreras internas que se oponen a la realización personal.', color: 'green' },
+                { text: 'Facilita que las personas se manifiestan en sus aspectos más positivos.', color: 'green' },
+                { text: 'Conseguir que otros hagan algo en contra de su voluntad es un uso válido.', color: 'red' },
+                { text: 'La visualización puede utilizarse para controlar el comportamiento de los demás.', color: 'red' }
+            ],
+            tutor: 'Observa si la técnica se propone como un cambio en el mundo exterior o como una mejora del estado interno.',
+            explanation: 'La visualización creativa es una herramienta para la armonía personal y no un medio para manipular o controlar a terceros.'
+        },
+        {
+            type: 'text',
+            badge: 'Resolución de conflictos',
+            title: 'Eficacia del colapso de anclajes',
+            instruction: 'Juzga por qué el cerebro tiende a anular la respuesta emocional negativa durante la técnica del colapso de anclajes.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('cerebro') || v.includes('humano')) &&
+                    (v.includes('accede') || v.includes('sensaci') || v.includes('negativa'))
+                );
+            },
+            tutor: 'Piensa en la incapacidad biológica del sistema nervioso para procesar dos sensaciones contradictorias de forma simultánea.',
+            explanation: 'El cerebro humano solo accede a una sensación por vez, por lo que ante dos estímulos opuestos elige siempre la sensación positiva cortando la conexión negativa.'
+        }
+    ],
+    // ===================== ESCENARIOS =====================
+    escenarios: [
+        {
+            type: 'text',
+            badge: 'Meta mal formulada',
+            title: 'Corrección positiva',
+            instruction: 'Una persona afirma: “No quiero fracasar en mi emprendimiento”. Analiza por qué esta formulación es ineficaz y reformularla correctamente.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    v.includes('formulaci') ||
+                    (
+                        (v.includes('negativa') || v.includes('refuerza') || v.includes('representaci')) &&
+                        (v.includes('mental') || v.includes('fracaso') || v.includes('expresarse') || v.includes('positivo'))
+                    )    
+                );
+            },
+            tutor: 'Cambia el “no” por lo que sí deseas lograr.',
+            explanation: 'La formulación negativa refuerza la representación mental de fracaso; debe expresarse en positivo y con enfoque claro.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Responsabilidad personal',
+            title: 'Evaluación de control',
+            instruction: 'Marca afirmaciones coherentes con objetivos bajo control personal',
+            items: [
+                { text: 'Definir acciones concretas propias.', color: 'green' },
+                { text: 'Depender exclusivamente de decisiones ajenas.', color: 'red' },
+                { text: 'Esperar que otros cambien para avanzar.', color: 'red' },
+                { text: 'Asumir responsabilidad por el resultado.', color: 'green' }
+            ],
+            tutor: 'El control personal fortalece la meta.',
+            explanation: 'Un objetivo eficaz depende de acciones propias y responsabilidad personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Visualización aplicada',
+            title: 'Activación conductual',
+            instruction: 'Una persona se imagina realizando con éxito una entrevista laboral. Explica cómo esta visualización puede influir en su conducta real.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('visualizaci') || v.includes('programa')) &&
+                    (v.includes('conducta') || v.includes('fortalece') || v.includes('coherentes'))
+                );
+            },
+            tutor: 'El cerebro responde a lo imaginado.',
+            explanation: 'La visualización programa conducta, fortalece confianza y orienta acciones coherentes con el éxito.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Evaluación ecológica',
+            title: 'Consecuencias del logro',
+            instruction: 'Ante una meta ambiciosa, selecciona preguntas necesarias antes de avanzar.',
+            items: [
+                { text: '¿Es beneficiosa para mi entorno?', correct: true },
+                { text: '¿Estoy dispuesto a asumir consecuencias?', correct: true },
+                { text: '¿Ignoro los impactos colaterales?', correct: false },
+                { text: '¿Representa lo que realmente quiero?', correct: true }
+            ],
+            tutor: 'Evalúa impacto sistémico y personal.',
+            explanation: 'Un objetivo equilibrado considera entorno, salud y coherencia personal antes de ejecutarse.'
+        },
+        {
+            type: 'text',
+            badge: 'Diálogo interno limitante',
+            title: 'Reestructuración mental',
+            instruction: 'Una persona repite internamente “Nunca lo lograré”. Analiza el impacto de este diálogo y propone una modificación útil.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('interno') || v.includes('limitante') || v.includes('motivaci')) &&
+                    (v.includes('modificar') || v.includes('submodalidades') || v.includes('positiva'))
+                );
+            },
+            tutor: 'Cambia la forma y estructura del pensamiento.',
+            explanation: 'El diálogo interno limitante reduce motivación; modificar submodalidades y estructura favorece acción positiva.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Funcionamiento mental',
+            title: 'Evaluación práctica',
+            instruction: 'Marca afirmaciones correctas sobre procesos mentales',
+            items: [
+                { text: 'La mente analiza críticamente cada información.', color: 'red' },
+                { text: 'La ironía siempre es comprendida por la mente inconsciente.', color: 'red' },
+                { text: 'La mente inconsciente procesa mensajes de forma literal.', color: 'green' },
+                { text: 'El lenguaje influye en resultados obtenidos.', color: 'green' }
+            ],
+            tutor: 'La programación mental influye en la conducta.',
+            explanation: 'La mente literal y el lenguaje influyen directamente en la conducta y resultados.'
+        },
+        {
+            type: 'text',
+            badge: 'Ancla negativa',
+            title: 'Asociación emocional',
+            instruction: 'Una persona siente ansiedad cada vez que escucha la palabra “examen”. Explica qué fenómeno ocurre y cómo podría modificarse.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('trata') || v.includes('anclaje')) &&
+                    (v.includes('negativo') || v.includes('asociado') || v.includes('asociación') || v.includes('positiva'))
+                );
+            },
+            tutor: 'Es una respuesta aprendida.',
+            explanation: 'Se trata de un anclaje negativo asociado a emoción; puede modificarse generando nueva asociación positiva.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Creación de anclaje',
+            title: 'Pasos necesarios',
+            instruction: 'Selecciona pasos adecuados para crear un anclaje positivo.',
+            items: [
+                { text: 'Elegir estado emocional deseado', correct: true },
+                { text: 'Asociarlo a estímulo específico', correct: true },
+                { text: 'Utilizar estímulo habitual', correct: false },
+                { text: 'Instalarlo en momento de alta intensidad', correct: true }
+            ],
+            tutor: 'El estímulo debe ser claro y distintivo.',
+            explanation: 'Crear anclaje requiere un estado emocional claro, estímulo específico, intensidad y comprobación posterior.'
+        },
+        {
+            type: 'text',
+            badge: 'Colapso de anclajes',
+            title: 'Transformación emocional',
+            instruction: 'Analiza cómo el colapso de anclajes puede eliminar una respuesta emocional negativa.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('colapso') || v.includes('genera')) &&
+                    (v.includes('positivo') || v.includes('intenso') || v.includes('corta')) &&
+                    (v.includes('neurol') || v.includes('anclaje') || v.includes('negativo'))
+                );
+            },
+            tutor: 'Se produce desequilibrio entre dos estados.',
+            explanation: 'El colapso genera estímulo positivo más intenso que corta conexión neurológica del anclaje negativo.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Encadenamiento de estados',
+            title: 'Evaluación conceptual',
+            instruction: 'Marca afirmaciones correctas',
+            items: [
+                { text: 'El cerebro puede sostener simultáneamente dos emociones opuestas intensas sin conflicto.', color: 'red' },
+                { text: 'Las anclas pueden encadenarse sucesivamente.', color: 'green' },
+                { text: 'Cambiar anclas no modifica conducta.', color: 'red' },
+                { text: 'El apilamiento permite acumular recursos en un mismo estímulo.', color: 'green' }
+            ],
+            tutor: 'Las anclas reorganizan estados internos.',
+            explanation: 'El encadenamiento y apilamiento permiten reorganizar estados internos y modificar la conducta automática.'
+        }
+    ],
+
+    // ===================== PRÁCTICA =====================
+    practica: [
+        {
+            type: 'checklist',
+            badge: 'Aplicación estructural',
+            title: 'Criterios de formulación',
+            instruction: 'Selecciona elementos necesarios para formular un objetivo eficaz.',
+            items: [
+                { text: 'Expresarlo en positivo', correct: true },
+                { text: 'Formularlo de manera ambigua', correct: false },
+                { text: 'Definir evidencias sensoriales', correct: true },
+                { text: 'Identificar recursos necesarios', correct: true }
+            ],
+            tutor: 'Debe ser claro, propio y comprobable.',
+            explanation: 'Un objetivo efectivo requiere formulación positiva, evidencia sensorial y recursos definidos.'
+        },
+        {
+            type: 'text',
+            badge: 'Reformulación estratégica',
+            title: 'Conversión de deseo en objetivo',
+            instruction: 'Convierte el deseo “quiero mejorar mi situación económica” en un objetivo correctamente formulado.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('objetivo') || v.includes('eficaz') || v.includes('requiere') || v.includes('formulaci')) &&
+                    (v.includes('positivo') || v.includes('especificidad') || v.includes('propia') || v.includes('facilitar'))
+                );
+            },
+            tutor: 'Agrega claridad, acción personal y tiempo.',
+            explanation: 'Un objetivo eficaz requiere formulación en positivo, especificidad, parte propia y plazo definido para facilitar el logro.'
+        },
+        {
+         type: 'blanks',
+         badge: 'Evidencia del logro',
+         title: 'Confirmación sensorial',
+         instruction: 
+        'Completá las frases.<br><br>' +
+        '1. Sabré que alcancé mi objetivo cuando pueda ______ resultados concretos y ______ cambios evidentes.<br>',
+         blanks: ['observar', 'experimentar'],
+         tutor: 'Debe ser verificable en la experiencia.',
+         explanation: 'El logro se confirma al observar y experimentar evidencia concreta del resultado obtenido.'
+},
+        {
+            type: 'traffic',
+            badge: 'Tamaño adecuado',
+            title: 'Ajuste práctico',
+            instruction: 'Marca afirmaciones correctas',
+            items: [
+                { text: 'Un objetivo demasiado grande puede dividirse en metas menores.', color: 'green' },
+                { text: 'Un objetivo inalcanzable aumenta la motivación sostenida.', color: 'red' },
+                { text: 'El tamaño no influye en el compromiso.', color: 'red' },
+                { text: 'Fragmentar una meta facilita el avance progresivo.', color: 'green' }
+            ],
+            tutor: 'El equilibrio entre desafío y posibilidad es clave.',
+            explanation: 'Fragmentar metas equilibra tamaño, compromiso y avance progresivo hacia resultado.'
+        },
+        {
+            type: 'text',
+            badge: 'Visualización guiada',
+            title: 'Activación interna',
+            instruction: 'Describe brevemente cómo aplicarías la visualización para prepararte ante una situación desafiante.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('visualizaci') || v.includes('fortalece')) &&
+                    (v.includes('confianza') || v.includes('conducta') || v.includes('resultado') || v.includes('positivo'))
+                );
+            },
+            tutor: 'Imagínate actuando con éxito.',
+            explanation: 'La visualización fortalece confianza, organiza conducta y orienta imaginación hacia resultado positivo.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Creación de ancla positiva',
+            title: 'Procedimiento práctico',
+            instruction: 'Selecciona pasos adecuados para instalar un anclaje positivo.',
+            items: [
+                { text: 'Usarlo en estado neutro sin intensidad', correct: false },
+                { text: 'Evocar estado emocional intenso', correct: true },
+                { text: 'Asociarlo a estímulo específico', correct: true },
+                { text: 'Verificar su activación posterior', correct: true }
+            ],
+            tutor: 'Intensidad y repetición consolidan la asociación.',
+            explanation: 'Instalar anclaje requiere intensidad emocional, estímulo específico, repetición y verificación funcional.'
+        },
+        {
+            type: 'text',
+            badge: 'Transformación emocional',
+            title: 'Sustitución de respuesta',
+            instruction: 'Explica cómo reemplazarías una reacción automática negativa por una respuesta más funcional.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Sustituir') || v.includes('reacci') || v.includes('implica')) &&
+                    (v.includes('anclaje') || v.includes('positivo') || v.includes('regule') || v.includes('autom'))
+                );
+            },
+            tutor: 'Instala primero un recurso positivo.',
+            explanation: 'Sustituir reacción implica crear anclaje positivo que regule emoción y modifique conducta automática.'
+        },
+        {
+            type: 'traffic',
+            badge: 'Evaluación ecológica final',
+            title: 'Coherencia integral',
+            instruction: 'Marca afirmaciones correctas',
+            items: [
+                { text: 'Un objetivo debe alinearse con valores personales.', color: 'green' },
+                { text: 'Es necesario evaluar consecuencias antes de actuar.', color: 'green' },
+                { text: 'El impacto en la salud no es relevante al formular metas.', color: 'red' },
+                { text: 'Ignorar el entorno acelera el logro.', color: 'red' }
+            ],
+            tutor: 'La coherencia evita conflictos internos.',
+            explanation: 'Un objetivo coherente considera valores, consecuencias y equilibrio personal.'
+        },
+        {
+            type: 'text',
+            badge: 'Programación mental',
+            title: 'Cambio estratégico',
+            instruction: 'Describe cómo modificarías un pensamiento limitante para convertirlo en uno facilitador.',
+            validation: (raw) => {
+                const v = normalizar(raw);
+                return (
+                    (v.includes('Reestructurar') || v.includes('lenguaje') || v.includes('tono') || v.includes('transforma'))&&
+                    (v.includes('pensamiento') || v.includes('limitante') || v.includes('acci') || v.includes('facilitadora'))
+                );
+            },
+            tutor: 'Cambia palabras y tono interno.',
+            explanation: 'Reestructurar lenguaje y tono transforma pensamiento limitante en programación facilitadora de acción.'
+        },
+        {
+            type: 'checklist',
+            badge: 'Integración completa',
+            title: 'Meta correctamente formulada',
+            instruction: 'Selecciona características de un objetivo bien estructurado.',
+            items: [
+                { text: 'Carece de recursos definidos', correct: false },
+                { text: 'Es claro y específico', correct: true },
+                { text: 'Depende de acciones propias', correct: true },
+                { text: 'Posee evidencias verificables', correct: true }
+            ],
+            tutor: 'Debe ser medible y propio.',
+            explanation: 'Un objetivo bien estructurado es específico, propio y verificable mediante evidencia concreta.'
+        }
+    ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
